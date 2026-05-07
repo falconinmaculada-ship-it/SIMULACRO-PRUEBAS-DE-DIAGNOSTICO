@@ -1,0 +1,361 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 import React, \{ useState, useEffect, useMemo \} from 'react';\
+import \{ \
+  BookOpen, \
+  Clock, \
+  FileText, \
+  ChevronRight, \
+  ChevronLeft, \
+  Send, \
+  User, \
+  AlertCircle, \
+  CheckCircle2, \
+  BarChart3,\
+  Download,\
+  Info\
+\} from 'lucide-react';\
+\
+// --- CONFIGURACI\'d3N Y CONTENIDO ---\
+\
+const CURRICULUM_CANARIAS = \{\
+  criterios: [\
+    \{ id: 1, desc: "Comprender textos reconociendo ideas principales y mensajes expl\'edcitos e impl\'edcitos." \},\
+    \{ id: 2, desc: "Producir textos escritos coherentes con correcci\'f3n gramatical y ortogr\'e1fica." \},\
+    \{ id: 3, desc: "Realizar inferencias directas a partir de la informaci\'f3n del texto." \},\
+    \{ id: 4, desc: "Valorar el contenido y la forma del texto (Evaluaci\'f3n Cr\'edtica)." \}\
+  ]\
+\};\
+\
+const TEXTOS = \{\
+  literario: \{\
+    titulo: "La Leyenda de Gara y Jonay",\
+    contenido: `Hab\'eda una vez, hace much\'edsimos a\'f1os, antes de que los barcos de los conquistadores llegaran a nuestras costas, una joven princesa llamada Gara. Ella viv\'eda en la preciosa isla de La Gomera. Gara era conocida en todas las islas por su gran belleza, pero sobre todo por su amor hacia la naturaleza. Le encantaba pasear por los bosques de laurisilva, esos lugares m\'e1gicos donde los \'e1rboles parecen abrazarse y la niebla lo acaricia todo.\
+\
+En la isla de enfrente, en Tenerife, viv\'eda un joven llamado Jonay. \'c9l era fuerte como un roble y muy valiente. Un d\'eda, durante una gran fiesta que se celebraba en La Gomera para unir a los pueblos, Gara y Jonay se vieron por primera vez. En ese mismo instante, sintieron que sus corazones lat\'edan al mismo ritmo. Se hab\'edan enamorado.\
+\
+Sin embargo, en medio de la alegr\'eda, un anciano sabio de la isla mir\'f3 al cielo y dijo unas palabras que asustaron a todos: "Lo que el fuego y el agua separan, no debe unirse jam\'e1s". El sabio explicaba que Gara representaba el agua (por los arroyos y la humedad de su bosque) y Jonay el fuego (por el gran volc\'e1n Teide de su isla). Dec\'edan que esa uni\'f3n traer\'eda grandes desgracias.\
+\
+Las familias, asustadas por la profec\'eda, prohibieron que se volvieran a ver. Jonay tuvo que regresar a Tenerife, pero no pod\'eda olvidar a Gara. Una noche, decidi\'f3 ser valiente: infl\'f3 unos odres de cuero (bolsas de piel de animal llenas de aire) para que le ayudaran a flotar y cruz\'f3 el mar nadando desde Tenerife hasta La Gomera. \'a1Fue un viaje muy peligroso!\
+\
+Cuando lleg\'f3, busc\'f3 a Gara y juntos decidieron escapar hacia las cumbres m\'e1s altas de la isla, huyendo de quienes quer\'edan separarlos. Al final, vi\'e9ndose rodeados en lo m\'e1s alto de la monta\'f1a y para que nadie pudiera romper su amor, tomaron una vara de madera de cedro muy afilada. La apoyaron entre sus pechos y se dieron un \'faltimo abrazo eterno.\
+\
+Desde aquel d\'eda, el lugar m\'e1s alto de la isla de La Gomera se llama Parque Nacional de Garajonay, uniendo los nombres de los dos j\'f3venes para que su historia nunca se olvide.`,\
+    preguntas: [\
+      \{ id: 'l1', tipo: 'Localizaci\'f3n', enunciado: "\'bfDe qu\'e9 isla era originario el joven Jonay?", opciones: ["La Gomera", "Tenerife", "El Hierro", "Gran Canaria"], correcta: 1 \},\
+      \{ id: 'l2', tipo: 'Inferencia', enunciado: "\'bfPor qu\'e9 el sabio dec\'eda que Gara y Jonay no deb\'edan estar juntos?", opciones: ["Porque sus familias eran enemigas de siempre.", "Porque representaban elementos contrarios: el agua y el fuego.", "Porque viv\'edan en islas muy lejanas.", "Porque Jonay no sab\'eda nadar bien."], correcta: 1 \},\
+      \{ id: 'l3', tipo: 'Interpretaci\'f3n', enunciado: "Explica qu\'e9 significa que Jonay 'cruz\'f3 el mar sobre odres de cuero':", abierta: true, criterio: 3 \},\
+      \{ id: 'l4', tipo: 'Evaluaci\'f3n', enunciado: "\'bfCrees que el t\'edtulo 'Garajonay' es adecuado para el Parque Nacional?", abierta: true, criterio: 4 \}\
+    ]\
+  \},\
+  informativo: \{\
+    titulo: "El Lagarto Gigante de El Hierro",\
+    contenido: `El lagarto gigante de El Hierro (su nombre cient\'edfico es Gallotia simonyi) es uno de los reptiles m\'e1s especiales y, a la vez, m\'e1s amenazados de todo el planeta. Hace mucho tiempo, estos lagartos viv\'edan tranquilos por toda la isla de El Hierro. Sin embargo, cuando los seres humanos llegaron a la isla, trajeron con ellos animales que no exist\'edan all\'ed, como gatos, perros y ratas. Estos nuevos animales empezaron a cazar a los lagartos, y su poblaci\'f3n se hizo muy, muy peque\'f1a.\
+\
+En la actualidad, estos lagartos se esconden en un lugar muy dif\'edcil de alcanzar llamado el Risco de Tibataje. Son animales impresionantes: tienen un cuerpo fuerte, su piel es de un color marr\'f3n oscuro (pardo) y pueden llegar a medir 60 cent\'edmetros de largo, \'a1como dos reglas escolares juntas!\
+\
+\'bfSabes de qu\'e9 se alimentan? Son principalmente herb\'edvoros. Les encanta comer plantas que crecen en las rocas, como el verode, aunque a veces tambi\'e9n comen algunos insectos peque\'f1os.\
+\
+Para que no desaparezcan para siempre, los cient\'edficos y el Cabildo de El Hierro han creado un Centro de Recuperaci\'f3n. All\'ed, cuidan a los lagartos beb\'e9s, los ayudan a crecer sanos y, cuando ya son fuertes, los liberan en zonas de la naturaleza que son seguras para ellos. Gracias a este trabajo tan importante, cada a\'f1o hay m\'e1s lagartos gigantes en nuestra querida isla de El Hierro.`,\
+    preguntas: [\
+      \{ id: 'i1', tipo: 'Localizaci\'f3n', enunciado: "\'bfCu\'e1l es el nombre cient\'edfico de este lagarto?", opciones: ["Lagartus Canariensis", "Gallotia simonyi", "Verode Gigante", "Reptil de Tibataje"], correcta: 1 \},\
+      \{ id: 'i2', tipo: 'Inferencia', enunciado: "\'bfPor qu\'e9 los gatos son una amenaza para este lagarto seg\'fan el texto?", opciones: ["Porque compiten por la misma comida.", "Porque los gatos ensucian su h\'e1bitat.", "Porque los gatos los cazan al no ser animales naturales de la isla.", "Porque los lagartos tienen miedo al ruido de los gatos."], correcta: 2 \},\
+      \{ id: 'i3', tipo: 'Interpretaci\'f3n', enunciado: "\'bfCu\'e1l es el objetivo principal del Centro de Recuperaci\'f3n?", abierta: true, criterio: 1 \},\
+      \{ id: 'i4', tipo: 'Evaluaci\'f3n', enunciado: "El autor escribe este texto principalmente para:", opciones: ["Contar una leyenda antigua de El Hierro.", "Informar sobre un animal en peligro y c\'f3mo se le protege.", "Ense\'f1ar a los ni\'f1os a cuidar a sus gatos dom\'e9sticos.", "Describir c\'f3mo se llega al Risco de Tibataje."], correcta: 1 \}\
+    ]\
+  \},\
+  mixto: \{\
+    titulo: "Gu\'eda de Ahorro de Agua en Canarias",\
+    contenido: `[Imagen: Infograf\'eda de Ahorro]\
+En Canarias, el agua es un bien muy escaso porque no tenemos r\'edos caudalosos como en otros lugares. Por eso, cada gota cuenta.\
+\
+DATOS DE CONSUMO:\
+\'95 Una ducha r\'e1pida (5 min): 50 litros.\
+\'95 Un ba\'f1o (llenar la ba\'f1era): 200 litros.\
+\'95 Dejar el grifo abierto al lavar los dientes: pierdes 12 litros cada minuto.\
+\
+RECUERDA: "El agua es vida, no la malgastes". El mapa de nuestras islas depende de tu responsabilidad.`,\
+    preguntas: [\
+      \{ id: 'm1', tipo: 'Localizaci\'f3n', enunciado: "\'bfCu\'e1ntos litros se gastan en un ba\'f1o completo?", opciones: ["50 litros", "100 litros", "200 litros", "12 litros"], correcta: 2 \},\
+      \{ id: 'm2', tipo: 'Interpretaci\'f3n', enunciado: "Si tardas 3 minutos en lavarte los dientes con el grifo abierto, \'bfcu\'e1ntos litros desperdicias?", opciones: ["12 litros", "24 litros", "36 litros", "50 litros"], correcta: 2 \},\
+      \{ id: 'm3', tipo: 'Inferencia', enunciado: "\'bfPor qu\'e9 es m\'e1s importante ahorrar agua en Canarias que en otros sitios con muchos r\'edos?", abierta: true, criterio: 3 \},\
+      \{ id: 'm4', tipo: 'Evaluaci\'f3n', enunciado: "\'bfCrees que los datos num\'e9ricos ayudan a convencer a la gente de ahorrar agua?", abierta: true, criterio: 4 \}\
+    ]\
+  \}\
+\};\
+\
+// --- COMPONENTES ---\
+\
+const App = () => \{\
+  const [step, setStep] = useState('login');\
+  const [userData, setUserData] = useState(\{ nombre: '', email: '', nivel: '4\'ba Primaria' \});\
+  const [timeLeft, setTimeLeft] = useState(2400); // 40 minutos\
+  const [currentBlock, setCurrentBlock] = useState('literario');\
+  const [respuestas, setRespuestas] = useState(\{\});\
+  const [finalizado, setFinalizado] = useState(false);\
+\
+  // Timer logic\
+  useEffect(() => \{\
+    if (step === 'test' && timeLeft > 0 && !finalizado) \{\
+      const timer = setInterval(() => setTimeLeft(prev => prev - 1), 1000);\
+      return () => clearInterval(timer);\
+    \}\
+  \}, [step, timeLeft, finalizado]);\
+\
+  const formatTime = (seconds) => \{\
+    const mins = Math.floor(seconds / 60);\
+    const secs = seconds % 60;\
+    return `$\{mins\}:$\{secs < 10 ? '0' : ''\}$\{secs\}`;\
+  \};\
+\
+  const handleLogin = (e) => \{\
+    e.preventDefault();\
+    if (userData.nombre) setStep('test');\
+  \};\
+\
+  const setRespuesta = (id, valor) => \{\
+    setRespuestas(prev => (\{ ...prev, [id]: valor \}));\
+  \};\
+\
+  const calculateScore = () => \{\
+    let score = 0;\
+    let total = 0;\
+    Object.keys(TEXTOS).forEach(key => \{\
+      TEXTOS[key].preguntas.forEach(p => \{\
+        total++;\
+        if (!p.abierta && respuestas[p.id] === p.correcta) score++;\
+        if (p.abierta && respuestas[p.id]?.length > 10) score++; // Simulaci\'f3n de puntuaci\'f3n para abiertas\
+      \});\
+    \});\
+    return \{ score, total \};\
+  \};\
+\
+  if (step === 'login') \{\
+    return (\
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 font-['Lexend']">\
+        <div className="max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">\
+          <div className="bg-indigo-600 p-8 text-white text-center">\
+            <div className="bg-white/20 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">\
+              <BookOpen size=\{32\} />\
+            </div>\
+            <h1 className="text-2xl font-bold">Simulador PIRLS</h1>\
+            <p className="text-indigo-100 mt-2">4\'ba Educaci\'f3n Primaria - Canarias</p>\
+          </div>\
+          <form onSubmit=\{handleLogin\} className="p-8 space-y-6">\
+            <div>\
+              <label className="block text-sm font-medium text-slate-700 mb-2">Nombre Completo</label>\
+              <input \
+                required\
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"\
+                placeholder="Ej. Mar\'eda Garc\'eda"\
+                value=\{userData.nombre\}\
+                onChange=\{e => setUserData(\{...userData, nombre: e.target.value\})\}\
+              />\
+            </div>\
+            <div>\
+              <label className="block text-sm font-medium text-slate-700 mb-2">Correo Electr\'f3nico</label>\
+              <input \
+                type="email"\
+                required\
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"\
+                placeholder="estudiante@colegio.es"\
+                value=\{userData.email\}\
+                onChange=\{e => setUserData(\{...userData, email: e.target.value\})\}\
+              />\
+            </div>\
+            <button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2">\
+              Comenzar Evaluaci\'f3n <ChevronRight size=\{20\} />\
+            </button>\
+          </form>\
+        </div>\
+      </div>\
+    );\
+  \}\
+\
+  return (\
+    <div className="min-h-screen bg-slate-50 flex flex-col font-['Lexend'] text-slate-900">\
+      \{/* Header */\}\
+      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20">\
+        <div className="flex items-center gap-4">\
+          <div className="bg-indigo-600 p-2 rounded-lg text-white">\
+            <BookOpen size=\{20\} />\
+          </div>\
+          <div>\
+            <h2 className="font-bold text-slate-800">Prueba de Comprensi\'f3n Lectora</h2>\
+            <p className="text-xs text-slate-500 uppercase tracking-wider font-semibold">\{userData.nombre\} \'95 \{userData.nivel\}</p>\
+          </div>\
+        </div>\
+        \
+        <div className=\{`flex items-center gap-2 px-4 py-2 rounded-full font-mono font-bold $\{timeLeft < 300 ? 'bg-red-100 text-red-600 animate-pulse' : 'bg-slate-100 text-slate-700'\}`\}>\
+          <Clock size=\{18\} />\
+          \{formatTime(timeLeft)\}\
+        </div>\
+\
+        <button \
+          onClick=\{() => setFinalizado(true)\}\
+          className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-xl font-bold shadow-md shadow-emerald-100 transition-all flex items-center gap-2"\
+        >\
+          Finalizar <Send size=\{18\} />\
+        </button>\
+      </header>\
+\
+      \{/* Main Content: Split Screen */\}\
+      <main className="flex-1 flex overflow-hidden">\
+        \{/* Left: Text Area */\}\
+        <section className="w-1/2 overflow-y-auto p-8 bg-white border-r border-slate-100">\
+          <div className="max-w-2xl mx-auto">\
+            <div className="flex items-center gap-2 text-indigo-600 mb-4 font-bold text-sm uppercase tracking-widest">\
+              <FileText size=\{16\} />\
+              Bloque: \{currentBlock.charAt(0).toUpperCase() + currentBlock.slice(1)\}\
+            </div>\
+            <h1 className="text-3xl font-black text-slate-900 mb-6 leading-tight">\
+              \{TEXTOS[currentBlock].titulo\}\
+            </h1>\
+            <div className="prose prose-slate lg:prose-lg text-slate-700 leading-relaxed space-y-6">\
+              \{TEXTOS[currentBlock].contenido.split('\\n\\n').map((para, i) => (\
+                <p key=\{i\}>\{para\}</p>\
+              ))\}\
+            </div>\
+          </div>\
+        </section>\
+\
+        \{/* Right: Questions Area */\}\
+        <section className="w-1/2 overflow-y-auto p-8 bg-slate-50">\
+          <div className="max-w-xl mx-auto space-y-8">\
+            \{/* Block Navigation */\}\
+            <div className="flex p-1 bg-slate-200 rounded-2xl">\
+              \{Object.keys(TEXTOS).map(key => (\
+                <button\
+                  key=\{key\}\
+                  onClick=\{() => setCurrentBlock(key)\}\
+                  className=\{`flex-1 py-2 rounded-xl text-sm font-bold transition-all $\{currentBlock === key ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'\}`\}\
+                >\
+                  \{key.charAt(0).toUpperCase() + key.slice(1)\}\
+                </button>\
+              ))\}\
+            </div>\
+\
+            \{/* Questions List */\}\
+            \{TEXTOS[currentBlock].preguntas.map((q, idx) => (\
+              <div key=\{q.id\} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">\
+                <div className="flex items-start justify-between mb-4">\
+                  <span className="bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tighter">\
+                    \{q.tipo\}\
+                  </span>\
+                  <span className="text-slate-300 font-bold">Pregunta \{idx + 1\}</span>\
+                </div>\
+                <p className="text-lg font-semibold text-slate-800 mb-4">\{q.enunciado\}</p>\
+                \
+                \{q.abierta ? (\
+                  <textarea \
+                    className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none h-32 transition-all"\
+                    placeholder="Escribe tu respuesta aqu\'ed..."\
+                    value=\{respuestas[q.id] || ''\}\
+                    onChange=\{e => setRespuesta(q.id, e.target.value)\}\
+                  />\
+                ) : (\
+                  <div className="space-y-3">\
+                    \{q.opciones.map((opt, i) => (\
+                      <button\
+                        key=\{i\}\
+                        onClick=\{() => setRespuesta(q.id, i)\}\
+                        className=\{`w-full text-left p-4 rounded-xl border transition-all flex items-center gap-3 $\{respuestas[q.id] === i ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-medium' : 'border-slate-200 hover:border-slate-300 bg-white'\}`\}\
+                      >\
+                        <div className=\{`w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold $\{respuestas[q.id] === i ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 text-slate-400'\}`\}>\
+                          \{String.fromCharCode(65 + i)\}\
+                        </div>\
+                        \{opt\}\
+                      </button>\
+                    ))\}\
+                  </div>\
+                )\}\
+              </div>\
+            ))\}\
+          </div>\
+        </section>\
+      </main>\
+\
+      \{/* Final Results Modal */\}\
+      \{finalizado && (\
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">\
+          <div className="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">\
+            <div className="bg-indigo-600 p-8 text-white text-center">\
+              <CheckCircle2 size=\{64\} className="mx-auto mb-4" />\
+              <h2 className="text-3xl font-bold">\'a1Evaluaci\'f3n Finalizada!</h2>\
+              <p className="text-indigo-100">Buen trabajo, \{userData.nombre\}. Aqu\'ed tienes tus resultados.</p>\
+            </div>\
+            \
+            <div className="p-8">\
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">\
+                <div className="bg-slate-50 p-6 rounded-2xl text-center">\
+                  <div className="text-slate-500 text-sm font-bold uppercase mb-1">Puntuaci\'f3n</div>\
+                  <div className="text-4xl font-black text-indigo-600">\{calculateScore().score\}/\{calculateScore().total\}</div>\
+                </div>\
+                <div className="bg-slate-50 p-6 rounded-2xl text-center">\
+                  <div className="text-slate-500 text-sm font-bold uppercase mb-1">Tiempo empleado</div>\
+                  <div className="text-4xl font-black text-slate-800">\{formatTime(2400 - timeLeft)\}</div>\
+                </div>\
+                <div className="bg-slate-50 p-6 rounded-2xl text-center">\
+                  <div className="text-slate-500 text-sm font-bold uppercase mb-1">Precisi\'f3n</div>\
+                  <div className="text-4xl font-black text-emerald-600">\{Math.round((calculateScore().score / calculateScore().total) * 100)\}%</div>\
+                </div>\
+              </div>\
+\
+              <h3 className="text-xl font-bold mb-4 flex items-center gap-2">\
+                <BarChart3 className="text-indigo-600" />\
+                Informe de Logro por Criterio (Canarias)\
+              </h3>\
+              \
+              <div className="space-y-4 mb-8">\
+                \{CURRICULUM_CANARIAS.criterios.map(crit => (\
+                  <div key=\{crit.id\} className="border border-slate-100 rounded-xl p-4">\
+                    <div className="flex justify-between mb-2">\
+                      <span className="text-sm font-bold text-slate-700">Criterio \{crit.id\}: \{crit.desc.substring(0, 40)\}...</span>\
+                      <span className="text-sm font-bold text-indigo-600">Nivel Logrado</span>\
+                    </div>\
+                    <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">\
+                      <div className="bg-indigo-500 h-full w-[75%]" />\
+                    </div>\
+                  </div>\
+                ))\}\
+              </div>\
+\
+              <div className="flex gap-4">\
+                <button \
+                  className="flex-1 bg-indigo-600 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-indigo-700 transition-all"\
+                  onClick=\{() => window.print()\}\
+                >\
+                  <Download size=\{20\} /> Descargar Informe PDF\
+                </button>\
+                <button \
+                  className="px-6 bg-slate-100 text-slate-600 py-4 rounded-xl font-bold hover:bg-slate-200 transition-all"\
+                  onClick=\{() => window.location.reload()\}\
+                >\
+                  Reiniciar\
+                </button>\
+              </div>\
+            </div>\
+          </div>\
+        </div>\
+      )\}\
+\
+      \{/* Footer Info */\}\
+      <footer className="bg-white border-t border-slate-200 px-6 py-3 text-xs text-slate-400 flex justify-between items-center">\
+        <div className="flex items-center gap-4">\
+          <span>Gobierno de Canarias - Educaci\'f3n</span>\
+          <span className="flex items-center gap-1"><Info size=\{12\}/> Basado en Marco PIRLS 2026</span>\
+        </div>\
+        <div>\
+          Versi\'f3n 1.0.2 - Simulador EdTech\
+        </div>\
+      </footer>\
+    </div>\
+  );\
+\};\
+\
+export default App;}
